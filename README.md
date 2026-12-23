@@ -1,2 +1,2 @@
-# Generasi-92
-Aplikasi Generasi 92 Roudlotun Nasyiin
+Aplikasi Generasi 92 MTs yang dikembangkan oleh 
+M. NIZAR ALI
