@@ -156,31 +156,33 @@ const classTotals = { A: 32, B: 28, C: 29, D: 16 };
 ============================================================================ */
 
 const songs = [
-  { title: "Surat Cinta Untuk Starla", artist: "Koleksi Musik", url: "https://www.image2url.com/r2/default/audio/1797781051286-f77652c8-d645-428f-a954-667d1b9a00ee.mp3", direct: true },
-  { title: "My Heart", artist: "Koleksi Musik", url: "https://pdftolink.io/file/r2_dXNlcnMvZ3Vlc3QvZTAyNmZlMDYtODk3Yy00MmNiLWJhZTctNTg2MDIwYjYwMzEyLm1wMw/", direct: true },
-  { title: "Dj Hilang Harapan", artist: "Koleksi Musik", url: "https://jumpshare.com/s/gdMzITbxz1WwnmQDAhgl", direct: false },
-  { title: "Karena Kamu", artist: "Koleksi Musik", url: null },
-  { title: "Sarana X Duka", artist: "Koleksi Musik", url: null },
-  { title: "Bi Sahara", artist: "Koleksi Musik", url: null },
-  { title: "Kembali Pulang", artist: "Koleksi Musik", url: null },
-  { title: "Nenek Ku Pahlawan", artist: "Koleksi Musik", url: null },
-  { title: "Tumpukan Jerami", artist: "Koleksi Musik", url: null },
-  { title: "Luka Negara B. Indo", artist: "Koleksi Musik", url: null },
-  { title: "Gusdur - Pendekar Rakyat", artist: "Koleksi Musik", url: null },
-  { title: "Negoro Angin", artist: "Koleksi Musik", url: null },
-  { title: "Mendua", artist: "Koleksi Musik", url: null },
-  { title: "Country Rouds", artist: "Koleksi Musik", url: null },
-  { title: "On My Way", artist: "Koleksi Musik", url: null },
-  { title: "Ignite X Alone", artist: "Koleksi Musik", url: null },
-  { title: "Gala Gala", artist: "Koleksi Musik", url: null },
-  { title: "Minggu Malas", artist: "Koleksi Musik", url: null },
-  { title: "Sesi Potret", artist: "Koleksi Musik", url: null },
-  { title: "Alun-Alun Nganjuk", artist: "Koleksi Musik", url: null },
-  { title: "Birds (Feat Elisa)", artist: "Koleksi Musik", url: null },
-  { title: "Teh Hijau", artist: "Tulus", url: null },
-  { title: "Risk It All", artist: "Koleksi Musik", url: null },
-  { title: "Baad Gheyabo", artist: "Koleksi Musik", url: null },
-  ...Array.from({ length: 16 }, () => ({ title: "ComingSoon", artist: "GENERASI 92 RONAS", url: null, comingSoon: true }))
+  { title: "Surat Cinta Untuk Starla", artist: "Koleksi Musik", url: "https://cdn.zass.in/rp23Re8GUs.mp3", direct: true },
+  { title: "My Heart", artist: "Koleksi Musik", url: "https://cdn.zass.in/mIylqyQcBD.mp3", direct: true },
+  { title: "Hilang Harapan", artist: "Koleksi Musik", url: "https://cdn.zass.in/rMinklgRKB.mp3", direct: true },
+  { title: "Karena Kamu", artist: "Koleksi Musik", url: "https://cdn.zass.in/pJOAHBpbbh.mp3", direct: true },
+  { title: "Serana", artist: "Koleksi Musik", url: "https://cdn.zass.in/yvkWe0iMkS.mp3", direct: true },
+  { title: "Bi Sahara", artist: "Koleksi Musik", url: "https://cdn.zass.in/Sr0OW3BNTm.mp3", direct: true },
+  { title: "Kembali Pulang", artist: "Koleksi Musik", url: "https://cdn.zass.in/oP5j2t5DVU.mp3", direct: true },
+  { title: "Nenek Ku Pahlawan", artist: "Koleksi Musik", url: "https://cdn.zass.in/cUAZBTYU7c.mp3", direct: true },
+  { title: "Tumpukan Jerami", artist: "Koleksi Musik", url: "https://cdn.zass.in/8E5Gxo2Uxd.mp3", direct: true },
+  { title: "Lewat Angin Wengi", artist: "Koleksi Musik", url: "https://cdn.zass.in/jhlWap3puj.mp3", direct: true },
+  { title: "Gusdur - Pendekar Rakyat", artist: "Koleksi Musik", url: "https://cdn.zass.in/kbPOSJveu5.mp3", direct: true },
+  { title: "Negoro Angin", artist: "Koleksi Musik", url: "https://cdn.zass.in/muZkY4TfOi.mp3", direct: true },
+  { title: "Mendua", artist: "Koleksi Musik", url: "https://cdn.zass.in/JvwEAPn9PU.mp3", direct: true },
+  { title: "Country Rouds", artist: "Koleksi Musik", url: "https://cdn.zass.in/rNWrCY73Ge.mp3", direct: true },
+  { title: "Bersamamu", artist: "Koleksi Musik", url: "https://cdn.zass.in/A5C1cjkr7l.mp3", direct: true },
+  { title: "Ignite X Alone", artist: "Koleksi Musik", url: "https://cdn.zass.in/aBBaU6iaJm.mp3", direct: true },
+  { title: "Gala Gala", artist: "Koleksi Musik", url: "https://cdn.zass.in/aWgFR2rrOn.mp3", direct: true },
+  { title: "Minggu Malas", artist: "Koleksi Musik", url: "https://cdn.zass.in/e5fHdtfAFg.mp3", direct: true },
+  { title: "Sesi Potret", artist: "Koleksi Musik", url: "https://cdn.zass.in/Q52piWzPOB.mp3", direct: true },
+  { title: "Alun-Alun Nganjuk", artist: "Koleksi Musik", url: "https://cdn.zass.in/ROuu06rpsI.mp3", direct: true },
+  { title: "Birds (Feat Elisa)", artist: "Koleksi Musik", url: "https://cdn.zass.in/STYI6R5xz5.mp3", direct: true },
+  { title: "Teh Hijau", artist: "Tulus", url: "https://cdn.zass.in/iqVYvcwFPM.mp3", direct: true },
+  { title: "Risk It All", artist: "Koleksi Musik", url: "https://cdn.zass.in/FfuwKq8pbK.mp3", direct: true },
+  { title: "Baad Gheyabo", artist: "Koleksi Musik", url: "https://cdn.zass.in/o1Xi15g4XM.mp3", direct: true },
+  { title: "China Timur", artist: "Koleksi Musik", url: "https://cdn.zass.in/gdVHnj1gkV.mp3", direct: true },
+  { title: "Meu Amor", artist: "Koleksi Musik", url: "https://cdn.zass.in/axMQshLjRB.mp3", direct: true },
+  ...Array.from({ length: 14 }, () => ({ title: "ComingSoon (ndang request cok)", artist: "GENERASI 92 RONAS", url: null, comingSoon: true }))
 ];
 
 /* ============================================================================
@@ -1050,8 +1052,7 @@ $$("[data-app-detail]").forEach(btn => btn.addEventListener("click", () => {
   const tutBox = getElement("storeTutorialContent");
   if (tutBox) {
     tutBox.replaceChildren();
-    const p = createEl("p", "", data.tutorial);
-    tutBox.appendChild(p);
+    tutBox.appendChild(createEl("p", "", data.tutorial));
   }
 
   const dlBtn = getElement("storeDownloadButton");
@@ -1248,7 +1249,7 @@ on("requestForm", "submit", e => {
 const botAnswers = {
   downloader: "Downloader TikTok tersedia di halaman Downloader. Masukkan tautan TikTok.",
   download: "Buka Download Aplikasi untuk Auvalys v5.0.5 dan Free Fire Old Chrono.",
-  music: "Lagu #1–#3 sudah tersedia linknya di 40 slot musik.",
+  music: "Lagu #1–#26 sudah bisa langsung diputar di 40 slot musik.",
   game: "Game Center mengarah ke Catur, Pacman, Block Blast, Bom, dan TicTacToe versi RONAS.",
   settings: "Atur warna tema, blur, opacity, background, dan font di Pengaturan.",
   preset: "Preset Alight Motion 5MB, XML, dan contohnya tersedia di menu Preset.",
@@ -1378,127 +1379,3 @@ RonasUI.upgradeAllSelects();
 installButtonPressFx();
 EdgeScrollFocus.init();
 document.title = APP_CONFIG.name;
-/* ============================================================================
-   23. LED PUTIH-ABU SAAT DIPENCET (MATI TOTAL SAAT IDLE) + RIPPLE
-============================================================================ */
-
-(function installLedPressFX() {
-  const selector = [
-    ".nav-item", ".icon-button", ".primary-button", ".secondary-button",
-    ".download-save", ".store-detail-button", ".store-category",
-    ".class-card", ".game-card", ".music-control", ".play-control",
-    ".history-view", ".history-delete", ".history-clear-button",
-    ".bot-question-button", ".format-card", ".ronas-select-trigger",
-    ".ronas-modal-btn", ".ronas-select-option", "#skipLoading"
-  ].join(", ");
-
-  let ledTimer = null;
-  let activeLedEl = null;
-
-  document.addEventListener("pointerdown", event => {
-    const target = event.target.closest(selector);
-    if (!target) return;
-
-    if (activeLedEl && activeLedEl !== target) {
-      activeLedEl.classList.remove("is-led-active");
-    }
-    clearTimeout(ledTimer);
-    activeLedEl = target;
-    target.classList.add("is-led-active");
-
-    const rect = target.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 0.55;
-    const ripple = document.createElement("span");
-    ripple.className = "ronas-ripple";
-    ripple.style.width = `${size}px`;
-    ripple.style.height = `${size}px`;
-    ripple.style.left = `${event.clientX - rect.left}px`;
-    ripple.style.top = `${event.clientY - rect.top}px`;
-    target.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 580);
-  }, { passive: true });
-
-  const turnOffLed = () => {
-    if (!activeLedEl) return;
-    const el = activeLedEl;
-    clearTimeout(ledTimer);
-    ledTimer = setTimeout(() => {
-      el.classList.remove("is-led-active");
-      if (activeLedEl === el) activeLedEl = null;
-    }, 650);
-  };
-
-  document.addEventListener("pointerup", turnOffLed, { passive: true });
-  document.addEventListener("pointercancel", turnOffLed, { passive: true });
-})();
-
-/* ============================================================================
-   24. EDGE SCROLL FOCUS (ATAS & BAWAH MENGECIL, TENGAH MEMBESAR)
-============================================================================ */
-
-(function installEdgeScrollFocus() {
-  let rafId = null;
-  let lastY = window.scrollY || 0;
-  let dir = 1;
-
-  const targetSelector = [
-    ".welcome-section", ".ryzen-welcome", ".hero-banner", ".section-heading",
-    ".stat-card", ".class-card", ".info-card", ".downloader-card",
-    ".download-preview", ".download-history", ".store-app-card",
-    ".game-card", ".music-player", ".music-list", ".mission-card",
-    ".form-card", ".achievement-summary", ".porseni-card",
-    ".achievement-item", ".preset-card", ".am-premium-card",
-    ".bot-chat-container", ".settings-card", ".about-card"
-  ].join(", ");
-
-  function update() {
-    rafId = null;
-    const y = window.scrollY || 0;
-    if (y !== lastY) {
-      dir = y > lastY ? 1 : -1;
-      lastY = y;
-    }
-
-    const activePage = document.querySelector(".page.active");
-    if (!activePage) return;
-
-    const vh = window.innerHeight || 800;
-    const topZone = vh * 0.22;
-    const bottomZone = vh * 0.78;
-    const centerY = vh * 0.5;
-
-    activePage.querySelectorAll(targetSelector).forEach(el => {
-      if (el.classList.contains("hidden")) return;
-      el.classList.add("ronas-scroll-focus");
-
-      const rect = el.getBoundingClientRect();
-      if (rect.height <= 0) return;
-
-      const elCenter = rect.top + rect.height * 0.5;
-      let edgeFactor = 0;
-
-      if (elCenter < topZone) {
-        edgeFactor = Math.max(0, Math.min(1, (topZone - elCenter) / (topZone + rect.height * 0.35)));
-      } else if (elCenter > bottomZone) {
-        edgeFactor = Math.max(0, Math.min(1, (elCenter - bottomZone) / (vh - bottomZone + rect.height * 0.35)));
-      }
-
-      const bias = dir > 0 && elCenter > centerY ? 0.05 : (dir < 0 && elCenter < centerY ? 0.05 : 0);
-      const t = Math.max(0, Math.min(1, edgeFactor + bias));
-      const scale = 1 - t * 0.085;
-      const opacity = 1 - t * 0.58;
-      const shiftY = elCenter < centerY ? -t * 6 : t * 6;
-
-      el.style.transform = `scale(${scale.toFixed(4)}) translateY(${shiftY.toFixed(2)}px)`;
-      el.style.opacity = opacity.toFixed(3);
-    });
-  }
-
-  const schedule = () => {
-    if (!rafId) rafId = requestAnimationFrame(update);
-  };
-
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
-  schedule();
-})();
