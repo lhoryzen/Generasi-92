@@ -19,6 +19,7 @@ const APP_CONFIG = Object.freeze({
   releaseDate: "25 Desember 2026",
   address: "Mojokerto - Kemlagi - Beratkulon",
   inAppLogoUrl: "https://instasize.com/api/image/1679b53bbc7c24b67c5b4bb10b855b33d491d491dd2b0095e7eb0187f6b6f1f5.jpeg",
+  musicLogoUrl: "https://cdn.zass.in/MlvsQVBQbj.jpg",
   tiktokApiBase: "https://www.tikwm.com/api/",
   gameUrls: Object.freeze({
     chess: "https://catur-ronas.netlify.app",
@@ -272,7 +273,7 @@ function installButtonPressFx() {
     ".history-view", ".history-delete", ".history-clear-button",
     ".bot-question-button", ".format-card", ".floating-ryzen-bot",
     ".ronas-select-trigger", ".ronas-modal-btn", ".ronas-select-option",
-    "#skipLoading"
+    ".ronas-music-btn", ".music-download-btn", "#skipLoading"
   ].join(", ");
 
   let activeLedEl = null;
@@ -1115,11 +1116,11 @@ $$("[data-game]").forEach(btn => btn.addEventListener("click", () => {
 }));
 on("closeGame", "click", () => getElement("gameArea")?.classList.add("hidden"));
 
-/* Music + Repeat Count + Download */
+/* Music + Repeat Count + Download + Auto-Mount UI */
 const audioPlayer = getElement("audioPlayer");
 const playSongButton = getElement("playSong");
-const repeatSongButton = getElement("repeatSong");
-const downloadSongButton = getElement("downloadSong");
+let repeatSongButton = getElement("repeatSong");
+let downloadSongButton = getElement("downloadSong");
 const musicSeek = getElement("musicSeek");
 const musicVisualizer = getElement("musicVisualizer");
 let currentSongIndex = 0;
@@ -1137,6 +1138,7 @@ function getRepeatLabel() {
 }
 
 function syncRepeatUI() {
+  if (!repeatSongButton) repeatSongButton = getElement("repeatSong");
   if (!repeatSongButton) return;
   repeatSongButton.textContent = getRepeatLabel();
   repeatSongButton.classList.toggle("active", repeatMode !== "off");
@@ -1166,7 +1168,8 @@ async function downloadSong(index = currentSongIndex) {
   }
 
   const fileName = sanitizeFileName(song.title);
-  if (downloadSongButton) {
+  if (!downloadSongButton) downloadSongButton = getElement("downloadSong");
+  if (downloadSongButton && index === currentSongIndex) {
     downloadSongButton.disabled = true;
     downloadSongButton.textContent = "MENGUNDUH...";
   }
@@ -1186,9 +1189,9 @@ async function downloadSong(index = currentSongIndex) {
   } catch {
     window.open(song.url, "_blank", "noopener,noreferrer");
   } finally {
-    if (downloadSongButton) {
+    if (downloadSongButton && index === currentSongIndex) {
       downloadSongButton.disabled = false;
-      downloadSongButton.textContent = "DOWNLOAD";
+      downloadSongButton.textContent = "↓ SOUND";
     }
   }
 }
@@ -1240,8 +1243,10 @@ function loadAndPlaySong(i, autoPlay = false, resetRepeat = true) {
     else extWrap.classList.add("hidden");
   }
 
+  if (!downloadSongButton) downloadSongButton = getElement("downloadSong");
   if (downloadSongButton) {
     downloadSongButton.disabled = !song.url;
+    downloadSongButton.textContent = "↓ SOUND";
     downloadSongButton.classList.toggle("hidden", !song.url);
   }
 
@@ -1257,6 +1262,70 @@ function loadAndPlaySong(i, autoPlay = false, resetRepeat = true) {
     } else { audioPlayer.removeAttribute("src"); audioPlayer.load(); }
   }
   renderMusicList();
+}
+
+function mountMusicControlsAndLogo() {
+  const musicPage = getElement("page-music") || $(".music-player")?.closest(".page") || document;
+  const playerBox = $(".music-player", musicPage) || musicPage;
+
+  const existingLogos = $$(".music-logo, .music-cover img, .music-artwork img, .player-cover img, #musicLogo", musicPage);
+  if (existingLogos.length) {
+    existingLogos.forEach(el => {
+      if (el.tagName === "IMG") {
+        el.src = APP_CONFIG.musicLogoUrl;
+        el.alt = "Logo Musik GENERASI 92 RONAS";
+      } else {
+        el.textContent = "";
+        const img = createEl("img", "ronas-music-cover-img");
+        img.src = APP_CONFIG.musicLogoUrl;
+        img.alt = "Logo Musik GENERASI 92 RONAS";
+        el.appendChild(img);
+      }
+    });
+  } else if (playerBox && !$("#ronasMusicCoverWrap", playerBox)) {
+    const coverWrap = createEl("div", "ronas-music-cover-wrap");
+    coverWrap.id = "ronasMusicCoverWrap";
+    const img = createEl("img", "ronas-music-cover-img");
+    img.src = APP_CONFIG.musicLogoUrl;
+    img.alt = "Logo Musik GENERASI 92 RONAS";
+    coverWrap.appendChild(img);
+    playerBox.prepend(coverWrap);
+  }
+
+  if (playerBox) {
+    let toolbar = $(".ronas-music-toolbar", playerBox);
+    if (!toolbar) {
+      toolbar = createEl("div", "ronas-music-toolbar");
+      playerBox.appendChild(toolbar);
+    }
+
+    repeatSongButton = getElement("repeatSong");
+    if (!repeatSongButton) {
+      repeatSongButton = createEl("button", "ronas-music-btn", "↻ OFF");
+      repeatSongButton.id = "repeatSong";
+      repeatSongButton.type = "button";
+      toolbar.appendChild(repeatSongButton);
+      repeatSongButton.addEventListener("click", cycleRepeatMode);
+    }
+
+    downloadSongButton = getElement("downloadSong");
+    if (!downloadSongButton) {
+      downloadSongButton = createEl("button", "ronas-music-btn", "↓ SOUND");
+      downloadSongButton.id = "downloadSong";
+      downloadSongButton.type = "button";
+      toolbar.appendChild(downloadSongButton);
+      downloadSongButton.addEventListener("click", () => downloadSong(currentSongIndex));
+    } else if (!downloadSongButton.textContent.trim()) {
+      downloadSongButton.textContent = "↓ SOUND";
+    }
+
+    syncRepeatUI();
+    const activeSong = songs[currentSongIndex];
+    if (activeSong) {
+      downloadSongButton.disabled = !activeSong.url;
+      downloadSongButton.classList.toggle("hidden", !activeSong.url);
+    }
+  }
 }
 
 on("repeatSong", "click", cycleRepeatMode);
@@ -1299,6 +1368,7 @@ audioPlayer?.addEventListener("ended", () => {
   loadAndPlaySong((currentSongIndex + 1) % songs.length, true, true);
 });
 musicSeek?.addEventListener("input", () => { if (audioPlayer?.duration) audioPlayer.currentTime = (Number(musicSeek.value) / 100) * audioPlayer.duration; });
+mountMusicControlsAndLogo();
 syncRepeatUI();
 loadAndPlaySong(0, false, true);
 
