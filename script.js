@@ -92,6 +92,14 @@ function hideMessage(element) {
   element.classList.add("hidden");
 }
 
+function sanitizeFileName(name, fallback = "lagu-ronas") {
+  const cleaned = String(name || fallback)
+    .replace(/[\\/:*?"<>|]+/g, "")
+    .replace(/\s+/g, "-")
+    .trim();
+  return (cleaned || fallback) + ".mp3";
+}
+
 /* ============================================================================
    3. STORAGE SYSTEM
 ============================================================================ */
@@ -1107,14 +1115,83 @@ $$("[data-game]").forEach(btn => btn.addEventListener("click", () => {
 }));
 on("closeGame", "click", () => getElement("gameArea")?.classList.add("hidden"));
 
-/* Music */
+/* Music + Repeat Count + Download */
 const audioPlayer = getElement("audioPlayer");
 const playSongButton = getElement("playSong");
+const repeatSongButton = getElement("repeatSong");
+const downloadSongButton = getElement("downloadSong");
 const musicSeek = getElement("musicSeek");
 const musicVisualizer = getElement("musicVisualizer");
 let currentSongIndex = 0;
 
+const REPEAT_MODES = ["off", "1", "2", "3", "infinite"];
+let repeatMode = "off";
+let repeatRemaining = 0;
+
 const fmtAudio = s => Number.isFinite(s) ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "00:00";
+
+function getRepeatLabel() {
+  if (repeatMode === "off") return "↻ OFF";
+  if (repeatMode === "infinite") return "↻ ∞";
+  return `↻ ${repeatMode}x${repeatRemaining > 0 ? ` (${repeatRemaining})` : ""}`;
+}
+
+function syncRepeatUI() {
+  if (!repeatSongButton) return;
+  repeatSongButton.textContent = getRepeatLabel();
+  repeatSongButton.classList.toggle("active", repeatMode !== "off");
+  repeatSongButton.title = `Ulangi lagu: ${repeatMode === "off" ? "Mati" : repeatMode === "infinite" ? "Tak terbatas" : repeatMode + "x"}`;
+}
+
+function resetRepeatForCurrentSong() {
+  if (repeatMode === "1" || repeatMode === "2" || repeatMode === "3") {
+    repeatRemaining = Number(repeatMode);
+  } else {
+    repeatRemaining = 0;
+  }
+  syncRepeatUI();
+}
+
+function cycleRepeatMode() {
+  const nextIdx = (REPEAT_MODES.indexOf(repeatMode) + 1) % REPEAT_MODES.length;
+  repeatMode = REPEAT_MODES[nextIdx];
+  resetRepeatForCurrentSong();
+}
+
+async function downloadSong(index = currentSongIndex) {
+  const song = songs[index];
+  if (!song?.url) {
+    await RonasUI.alert("Lagu ini belum memiliki file audio untuk diunduh.", "Download Musik");
+    return;
+  }
+
+  const fileName = sanitizeFileName(song.title);
+  if (downloadSongButton) {
+    downloadSongButton.disabled = true;
+    downloadSongButton.textContent = "MENGUNDUH...";
+  }
+
+  try {
+    const res = await fetch(song.url);
+    if (!res.ok) throw new Error("Gagal mengambil file lagu.");
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+  } catch {
+    window.open(song.url, "_blank", "noopener,noreferrer");
+  } finally {
+    if (downloadSongButton) {
+      downloadSongButton.disabled = false;
+      downloadSongButton.textContent = "DOWNLOAD";
+    }
+  }
+}
 
 function renderMusicList() {
   const list = getElement("musicList");
@@ -1123,19 +1200,36 @@ function renderMusicList() {
   songs.forEach((song, i) => {
     const hasAudio = Boolean(song.url);
     const badge = song.comingSoon ? "COMING SOON" : (hasAudio ? (song.direct ? "PLAY" : "LINK") : "NO AUDIO");
+    const row = createEl("div", "music-item-wrap");
+
     const btn = createEl("button", "music-item" + (hasAudio ? "" : " is-locked") + (i === currentSongIndex ? " active" : ""));
     btn.type = "button";
     const info = createEl("span");
     info.append(createEl("strong", "", song.title), createEl("small", "", song.artist));
     btn.append(createEl("span", "music-index", String(i + 1).padStart(2, "0")), info, createEl("span", "music-badge" + (hasAudio ? " is-ready" : ""), badge));
-    btn.addEventListener("click", () => loadAndPlaySong(i, true));
-    list.appendChild(btn);
+    btn.addEventListener("click", () => loadAndPlaySong(i, true, true));
+    row.appendChild(btn);
+
+    if (hasAudio) {
+      const dlBtn = createEl("button", "music-download-btn", "↓");
+      dlBtn.type = "button";
+      dlBtn.title = `Download ${song.title}`;
+      dlBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        downloadSong(i);
+      });
+      row.appendChild(dlBtn);
+    }
+
+    list.appendChild(row);
   });
 }
 
-function loadAndPlaySong(i, autoPlay = false) {
+function loadAndPlaySong(i, autoPlay = false, resetRepeat = true) {
   currentSongIndex = i;
   const song = songs[i];
+  if (resetRepeat) resetRepeatForCurrentSong();
+
   if (getElement("songTitle")) getElement("songTitle").textContent = song.title;
   if (getElement("songArtist")) getElement("songArtist").textContent = song.url ? (song.direct ? song.artist : `${song.artist} · Buka tautan eksternal`) : `${song.artist} · File belum tersedia`;
 
@@ -1144,6 +1238,11 @@ function loadAndPlaySong(i, autoPlay = false) {
   if (extWrap && extLink) {
     if (song.url && !song.direct) { extLink.href = song.url; extWrap.classList.remove("hidden"); }
     else extWrap.classList.add("hidden");
+  }
+
+  if (downloadSongButton) {
+    downloadSongButton.disabled = !song.url;
+    downloadSongButton.classList.toggle("hidden", !song.url);
   }
 
   audioPlayer?.pause();
@@ -1160,22 +1259,48 @@ function loadAndPlaySong(i, autoPlay = false) {
   renderMusicList();
 }
 
+on("repeatSong", "click", cycleRepeatMode);
+on("downloadSong", "click", () => downloadSong(currentSongIndex));
 on("playSong", "click", () => {
   const song = songs[currentSongIndex];
   if (!song?.url || !song.direct || !audioPlayer) return;
   if (audioPlayer.paused) audioPlayer.play().then(() => { playSongButton.textContent = "❚❚"; musicVisualizer?.classList.add("playing"); }).catch(() => {});
   else { audioPlayer.pause(); playSongButton.textContent = "▶"; musicVisualizer?.classList.remove("playing"); }
 });
-on("prevSong", "click", () => loadAndPlaySong((currentSongIndex - 1 + songs.length) % songs.length, true));
-on("nextSong", "click", () => loadAndPlaySong((currentSongIndex + 1) % songs.length, true));
+on("prevSong", "click", () => loadAndPlaySong((currentSongIndex - 1 + songs.length) % songs.length, true, true));
+on("nextSong", "click", () => loadAndPlaySong((currentSongIndex + 1) % songs.length, true, true));
 audioPlayer?.addEventListener("timeupdate", () => {
   if (!audioPlayer.duration || !musicSeek) return;
   musicSeek.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
   if (getElement("currentTime")) getElement("currentTime").textContent = fmtAudio(audioPlayer.currentTime);
   if (getElement("duration")) getElement("duration").textContent = fmtAudio(audioPlayer.duration);
 });
+audioPlayer?.addEventListener("ended", () => {
+  if (repeatMode === "infinite") {
+    audioPlayer.currentTime = 0;
+    audioPlayer.play().then(() => {
+      if (playSongButton) playSongButton.textContent = "❚❚";
+      musicVisualizer?.classList.add("playing");
+    }).catch(() => {});
+    return;
+  }
+
+  if (repeatRemaining > 0) {
+    repeatRemaining -= 1;
+    syncRepeatUI();
+    audioPlayer.currentTime = 0;
+    audioPlayer.play().then(() => {
+      if (playSongButton) playSongButton.textContent = "❚❚";
+      musicVisualizer?.classList.add("playing");
+    }).catch(() => {});
+    return;
+  }
+
+  loadAndPlaySong((currentSongIndex + 1) % songs.length, true, true);
+});
 musicSeek?.addEventListener("input", () => { if (audioPlayer?.duration) audioPlayer.currentTime = (Number(musicSeek.value) / 100) * audioPlayer.duration; });
-loadAndPlaySong(0, false);
+syncRepeatUI();
+loadAndPlaySong(0, false, true);
 
 /* Missions & Login Days */
 const loginDays = readStorage(STORAGE_KEYS.loginDays, []);
@@ -1249,7 +1374,7 @@ on("requestForm", "submit", e => {
 const botAnswers = {
   downloader: "Downloader TikTok tersedia di halaman Downloader. Masukkan tautan TikTok.",
   download: "Buka Download Aplikasi untuk Auvalys v5.0.5 dan Free Fire Old Chrono.",
-  music: "Lagu #1–#26 sudah bisa langsung diputar di 40 slot musik.",
+  music: "Lagu #1–#26 sudah bisa diputar, diunduh, dan diulang beberapa kali di 40 slot musik.",
   game: "Game Center mengarah ke Catur, Pacman, Block Blast, Bom, dan TicTacToe versi RONAS.",
   settings: "Atur warna tema, blur, opacity, background, dan font di Pengaturan.",
   preset: "Preset Alight Motion 5MB, XML, dan contohnya tersedia di menu Preset.",
